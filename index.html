@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Research Workflow D2 · 科研使用手册</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f5f7;color:#1d1d1f;font:16px/1.65 -apple-system,BlinkMacSystemFont,"Helvetica Neue","PingFang SC","Microsoft YaHei",sans-serif}
+nav,main,footer{width:min(950px,90%);margin:auto}nav,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+nav{height:60px;font-size:14px}a{color:#06c;text-decoration:none}nav strong{font-size:19px;letter-spacing:-.6px}nav span{color:#0066cc}
+header{background:white;text-align:center}section{padding:44px 0 24px}
+h1,h2,p{margin:0}h1{font-size:clamp(36px,6vw,70px);letter-spacing:-.045em;line-height:1.24;margin:10px 0 18px}p,footer{color:#62626a}
+small{font-weight:600;color:#0066cc;letter-spacing:.06em}header p{font-size:18px;margin:auto;width:90%}svg{display:block;width:100%;height:clamp(106px,12vw,180px)}
+h2{font-size:30px;letter-spacing:-.035em}#choices{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0}
+button,input{font:inherit;color:inherit}button{background:white;border:none;padding:10px 19px;border-radius:26px;cursor:pointer;font-size:15px}button:hover{box-shadow:0 0 0 2px #93c6ff}button[aria-pressed=true]{background:#1d1d1f;color:white}
+article{padding:clamp(20px,4vw,42px);border-radius:28px;background:white;box-shadow:0 6px 32px #22334406}
+label{font-weight:600}input{width:100%;border:1px solid #c8c8cd;border-radius:12px;padding:12px 14px;margin:10px 0 22px;background:transparent}
+#output{font-size:18px;line-height:1.85;white-space:pre-wrap;overflow-wrap:anywhere;user-select:all}
+#output::first-line{color:#06c;font-weight:600}.row{margin-top:24px;font-size:14px}#copy{background:#0071e3;color:#fff;white-space:nowrap;padding:11px 22px}
+details{border-bottom:1px solid #d6d6db;padding:18px 0}summary{cursor:pointer;font-size:18px;font-weight:600}details p{padding:10px 0}footer{padding:20px 0 44px;font-size:13px}
+@media(max-width:620px){nav strong{font-size:16px}header p,#output{font-size:16px}#choices{display:grid;grid-template-columns:repeat(3,1fr)}button{padding:10px 4px;font-size:14px}section{padding-top:30px}h2{font-size:25px}.row{align-items:flex-start;flex-direction:column}#copy{width:100%}}
+</style>
+<header id="top"><nav><strong>Research Workflow <span>D2</span></strong><a href="#tips">使用要点 ↓</a></nav>
+<section><small>CODEX &nbsp; / &nbsp; 科研使用手册</small><h1>从一个好问题开始。</h1>
+<p>选择场景，填入研究问题，把提示词复制到 Codex。</p></section>
+<svg viewBox="0 0 1440 180" preserveAspectRatio="none" aria-hidden="true">
+<defs><linearGradient id="ink"><stop stop-color="#48d8fc"/><stop offset=".32" stop-color="#007aff"/><stop offset=".62" stop-color="#7744f4"/><stop offset="1" stop-color="#ff78ac"/></linearGradient></defs>
+<g transform="translate(0 36) scale(1 .55)" fill="none" stroke="url(#ink)" opacity=".63" id="lines"></g></svg></header>
+<main><section><h2>今天要做什么？</h2>
+<div id="choices" role="group" aria-label="研究场景"></div>
+<article><label for="topic">研究问题或项目名称</label><input id="topic" placeholder="例如，延长图书馆开放时间会增加到馆人数吗？" autocomplete="off">
+<div id="output" aria-live="polite"></div><div class="row"><p id="hint"></p><button id="copy" aria-live="polite">复制提示词</button></div></article>
+<noscript>在 Codex 输入 $research-workflow，补充研究问题、可用材料和预期成果。启用 JavaScript 后可切换场景。</noscript></section>
+<section id="tips"><h2>记住这三点。</h2>
+<details open><summary>首次使用，怎么调用？</summary><p>安装后，在研究项目里新开 Codex 对话，输入 <code>$research-workflow</code> 并说明要交付什么。已有材料就附上文件或路径。D2 是这套工作流的默认策略，场景按钮仅用于组织提示词。</p></details>
+<details><summary>怎样控制探索范围？</summary><p>把边界直接加在提示词最后。例如“只读附件，不联网，不改文件”“允许多 Agent 独立探索”或“最多试三轮，不使用付费资源”。是否能并行取决于运行环境。需要严格盲审时，请提供未接触过原结论的独立环境。</p></details>
+<details><summary>下次如何接着做？</summary><p>结束前说“把已验证的发现、失败路线、证据位置和下一步写入项目交接记录”。下次回到同一项目，选择“继续研究”并附上记录路径。若只允许读取文件，请保留对话中的交接摘要。</p></details>
+</section></main><footer>Research Workflow D2 <a href="#top">回到顶部 ↑</a></footer>
+<script>
+const $=id=>document.getElementById(id);
+for(let i=0;i<68;i++){
+ const t=i/67,p=document.createElementNS('http://www.w3.org/2000/svg','path');
+ p.setAttribute('d',`M-40 ${85+80*t} C260 ${-130+470*t} 440 ${360-410*t} 710 ${100-25*t} S1100 ${-10+240*t} 1480 ${120-70*t}`);
+ $('lines').append(p);
+}
+const modes=[
+ ['开始研究','明确可回答的问题和完成标准。根据已有材料，先做最能改变判断的一项检查，给出初步发现、证据与仍待解决的问题。','附上可用材料，并说明想收到报告、方案还是代码。'],
+ ['独立探索','按 Crouzeix 的思路，从不同机制或解释独立探索，先各自形成具体证据，再融合。记录每条路线的关键困难，受阻后更换思路。主动找反例，说明最强成果与剩余缺口。','需要并行时，可补充“允许多 Agent 独立探索”。'],
+ ['文献综述','检索并核对关键原始研究，说明检索范围和筛选依据。识别重复引用与共同数据，比较支持和反对的证据。给出来源链接、争议和研究空白。','补充年代、语言、数据库或只允许使用的文献。'],
+ ['实验迭代','先确定基线、约束、预算和停止条件。在授权范围内运行最有信息价值的对照，记录配置、失败和不确定性。区分探索结果与独立验证，未执行的检查请注明。','写明指标、硬性限制、最多几轮和可用资源。'],
+ ['审查结论','只读审查。追溯核心主张的证据，寻找反例、隐藏前提、替代解释和循环验证。指出具体位置与影响，给出证据能支持的表述及关键补充检查。','附上论文、研究笔记或原始结果，标出最关心的结论。'],
+ ['继续研究','读取项目交接记录并复核关键证据。辨认过时结论和失败路线，只有出现新依据才重试。推进当前最有价值的一步，给出更新后的交接摘要。','附上项目状态文件或把上次的摘要粘贴在后面。']
+];
+let active=0,timer;
+function update(){
+ clearTimeout(timer);$('copy').textContent='复制提示词';
+ $('output').textContent='$research-workflow\n'+($('topic').value.trim()||'【填入研究问题或项目名称】')+'\n'+modes[active][1];
+ $('hint').textContent=modes[active][2];
+ [...$('choices').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===active));
+}
+modes.forEach(([label],i)=>{const b=document.createElement('button');b.textContent=label;b.onclick=()=>{active=i;update()};$('choices').append(b)});
+$('topic').oninput=update;update();
+$('copy').onclick=async()=>{
+ let ok=false;
+ try{await navigator.clipboard.writeText($('output').textContent);ok=true}
+ catch{const r=document.createRange();r.selectNodeContents($('output'));const s=getSelection();s.removeAllRanges();s.addRange(r);try{ok=document.execCommand('copy')}catch{}}
+ $('copy').textContent=ok?'已复制 ✓':'请手动复制选中文本';
+ clearTimeout(timer);timer=setTimeout(()=>$('copy').textContent='复制提示词',2600);
+};
+</script></html>
