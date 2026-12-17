@@ -2,9 +2,9 @@
 
 一个跨学科的 Codex 科研 Skill。它帮助你比较研究路线、检查证据、记录失败原因，并在下一次会话中继续研究。
 
-**[下载中文交互手册](https://github.com/huangguan0618/research-workflow/raw/refs/heads/main/index.html)** · [Skill 入口](research-workflow/SKILL.md) · [多路线探索](research-workflow/references/search.md) · [分学科证据检查](research-workflow/references/evidence.md)
+**[在线打开中文交互手册](https://huangguan0618.github.io/research-workflow/)** · **[下载中文交互手册](https://github.com/huangguan0618/research-workflow/raw/refs/heads/main/index.html)** · [Skill 入口](research-workflow/SKILL.md) · [多路线探索](research-workflow/references/search.md) · [分学科证据检查](research-workflow/references/evidence.md)
 
-将 `index.html` 保存到本地，用浏览器打开。选场景、填写研究问题，复制提示词到 Codex。页面可以离线使用，输入内容不会上传。GitHub 文件预览显示 HTML 源码。
+直接访问在线手册，或将 `index.html` 保存到本地，用浏览器打开。选场景、填写研究问题，复制提示词到 Codex。页面可以离线使用，输入内容不会上传。GitHub 文件预览显示 HTML 源码。
 
 ## 快速开始
 
@@ -33,3 +33,7 @@ $research-workflow
 ## 设计参考
 
 多路线探索借鉴 [Crouzeix Prompt](https://github.com/pingfanfan/crouzeix-conjecture-prompt-bilingual)、[Long-Horizon Prompting](https://github.com/muratcankoylan/Agent-Skills-for-Context-Engineering/tree/main/skills/long-horizon-prompting)、[RigorQuant](https://github.com/linxichen/dsh-rigorquant) 与 [Math Research](https://github.com/jmf-enigma/math-research)。研究记录、审查与实验迭代参考 [ARA](https://github.com/ARA-Labs/Agent-Native-Research-Artifact)、[ARIS](https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep)、[Research Rigor](https://github.com/bsq415/research-rigor-skill) 与 [Autoresearch](https://github.com/uditgoenka/autoresearch)。
+
+## 更新在线手册
+
+网站使用 `gh-pages` 分支根目录。修改 `main` 中的 `index.html` 后，请同步到 `gh-pages` 并保留 `.nojekyll`。仅更新 Skill 时无需重新发布手册。
