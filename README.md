@@ -1,0 +1,35 @@
+# Research Workflow D2
+
+一个跨学科的 Codex 科研 Skill。它帮助你比较研究路线、检查证据、记录失败原因，并在下一次会话中继续研究。
+
+**[下载中文交互手册](https://github.com/huangguan0618/research-workflow/raw/refs/heads/main/index.html)** · [Skill 入口](research-workflow/SKILL.md) · [多路线探索](research-workflow/references/search.md) · [分学科证据检查](research-workflow/references/evidence.md)
+
+将 `index.html` 保存到本地，用浏览器打开。选场景、填写研究问题，复制提示词到 Codex。页面可以离线使用，输入内容不会上传。GitHub 文件预览显示 HTML 源码。
+
+## 快速开始
+
+下载并解压仓库，将内层包含 `SKILL.md` 的整个 `research-workflow/` 目录复制到 `~/.codex/skills/`。若设置了 `CODEX_HOME`，使用该目录下的 `skills/`。同名版本请先备份。新开 Codex 会话并输入：
+
+```text
+$research-workflow
+图书馆延长开放时间后，门禁记录增加，如何判断真实客流是否增加？
+请先比较不同解释，找出最有区分力的证据，再给出可执行的验证方案。
+只读现有材料，标明还需要哪些数据。
+```
+
+## 六个常用场景
+
+| 场景 | 建议提供 | 预期交付 |
+| --- | --- | --- |
+| 开始研究 | 问题、材料、目标 | 初步发现与下一步 |
+| 独立探索 | 已知条件、研究边界 | 不同路线、反例与瓶颈 |
+| 文献综述 | 范围、时间、语言 | 原始来源、分歧与缺口 |
+| 实验迭代 | 基线、约束、预算 | 对照、失败记录与验证范围 |
+| 审查结论 | 论文、证据或数据 | 具体异议及可支持的表述 |
+| 继续研究 | 项目路径、上次交接 | 复核关键证据并推进下一步 |
+
+多 Agent 协作取决于授权与运行环境。跨会话延续依赖可访问的项目记录。Skill 提供研究指引，实际执行与验证范围以当次工作记录为准。
+
+## 设计参考
+
+多路线探索借鉴 [Crouzeix Prompt](https://github.com/pingfanfan/crouzeix-conjecture-prompt-bilingual)、[Long-Horizon Prompting](https://github.com/muratcankoylan/Agent-Skills-for-Context-Engineering/tree/main/skills/long-horizon-prompting)、[RigorQuant](https://github.com/linxichen/dsh-rigorquant) 与 [Math Research](https://github.com/jmf-enigma/math-research)。研究记录、审查与实验迭代参考 [ARA](https://github.com/ARA-Labs/Agent-Native-Research-Artifact)、[ARIS](https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep)、[Research Rigor](https://github.com/bsq415/research-rigor-skill) 与 [Autoresearch](https://github.com/uditgoenka/autoresearch)。
