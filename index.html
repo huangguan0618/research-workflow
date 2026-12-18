@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>科研工作流小抄 · Research Workflow D2</title>
+<title>科研工作流小抄 · Research Workflow D2.1</title>
 <style>
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:74px}
 body{margin:0;background:#f5f5f7;color:#18191e;font:16px/1.7 -apple-system,BlinkMacSystemFont,"Helvetica Neue","PingFang SC","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased}
@@ -46,45 +46,53 @@ footer{border-top:1px solid #d5d7df;font-size:14px;padding:24px 0 40px}
 @media(max-width:760px){.links{gap:14px;font-size:13px}.links a:last-child{display:none}.brand{font-size:16px}.brand svg{display:none}.box{grid-template-columns:1fr;gap:18px;margin-top:20px}#choices{grid-template-columns:repeat(3,1fr);gap:6px}#choices button,#choices button:nth-child(6){margin:0;padding:10px 0;justify-content:center;font-size:14px;background:#e9ebf2}#choices span,#choices [aria-pressed=true]::after{display:none}section,.dark{padding:46px 0}header{padding:56px 0 110px}.dark details p{margin-left:0}.actions{gap:16px;font-size:15px}.primary{padding:10px 18px}.note{font-size:13px}.row{gap:8px}summary{font-size:16px;gap:10px}.brand b{display:none}h3{font-size:22px}}
 @media(max-width:500px){.bar{height:52px}.brand{font-size:14px;letter-spacing:-.5px}.links{gap:10px;font-size:12px}header p{max-width:285px}.links a:nth-child(3){display:none}#motion{bottom:12px}#formEnd{flex-direction:column-reverse;align-items:stretch;text-align:center}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+#verdicts{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+#verdicts button{background:#f1f4fa;border-radius:24px;padding:7px 15px;font-size:15px}
+#verdicts button[aria-pressed=true]{background:#006fdb;color:white}
+#restart{color:#06c;margin-top:15px;text-align:left}
+@media(min-width:761px){#choices{gap:1px}#choices button{padding:8px 14px}}
 </style></head>
 <body id="top">
-<nav><div class="bar wrap"><a class="brand" href="#top"><svg width="27" height="26" viewBox="0 0 28 28" fill="none" stroke="#006cdb" stroke-width="2" aria-hidden="true"><ellipse cx="14" cy="14" rx="13" ry="6" transform="rotate(-40 14 14)"/><ellipse cx="14" cy="14" rx="13" ry="6" transform="rotate(40 14 14)"/></svg>Research Workflow <b>D2</b></a>
+<nav><div class="bar wrap"><a class="brand" href="#top"><svg width="27" height="26" viewBox="0 0 28 28" fill="none" stroke="#006cdb" stroke-width="2" aria-hidden="true"><ellipse cx="14" cy="14" rx="13" ry="6" transform="rotate(-40 14 14)"/><ellipse cx="14" cy="14" rx="13" ry="6" transform="rotate(40 14 14)"/></svg>Research Workflow <b>D2.1</b></a>
 <div class="links"><a href="#daily">提示词</a><a href="#deep">研究方法</a><a href="#tips">使用技巧</a><a href="https://github.com/huangguan0618/research-workflow">GitHub ↗</a></div></div></nav>
-<header><canvas aria-hidden="true"></canvas><small>CODEX &nbsp; / &nbsp; RESEARCH WORKFLOW D2</small>
-<h1>科研工作流<span class="gradient">小抄</span></h1><p>从提出问题到收工交接，选一句适合当下的提示词。</p>
+<header><canvas aria-hidden="true"></canvas><small>CODEX &nbsp; / &nbsp; RESEARCH WORKFLOW D2.1</small>
+<h1>科研工作流<span class="gradient">小抄</span></h1><p>小问题直接查，难问题让多 Agent 探索、质疑、再验证。</p>
 <div class="actions"><a class="primary" href="#daily">选择提示词</a><a href="#deep">读懂 Crouzeix 方法 ›</a></div><button id="motion"></button></header>
 <main>
 <section class="wrap" id="daily"><small>01 &nbsp; / &nbsp; PROMPTS</small><h2>今天，研究到哪一步了？</h2>
-<p class="intro">前五项是日常用法。选好场景，填入问题，按需改写后复制到 Codex。</p>
+<p class="intro">前五项是日常用法。做图形学或计算摄影研究，可直接选「渲染验证」「成像评估」或「审核重启」。</p>
 <div class="box"><div id="choices" role="group" aria-label="场景"></div>
 <article><h3 id="title"></h3><p id="hint"></p>
-<label for="topic">问题或项目</label><input id="topic" autocomplete="off" placeholder="例如，延长开放时间会增加到馆人数吗？">
+<label for="topic">问题或项目</label><input id="topic" autocomplete="off" placeholder="例如，如何在相同图像误差下加速渲染？">
 <div class="row"><label for="output">提示词 · 可直接编辑</label><button id="reset">恢复模板</button></div>
 <textarea id="output" rows="7" spellcheck="false"></textarea>
-<details><summary>补充资料和限制</summary><label for="limits">所有场景共用，复制时附在末尾</label><textarea id="limits" rows="3" placeholder="例如，只读所附访谈记录，不联网。请用一页表格交付。"></textarea></details>
+<details><summary>补充资料和限制</summary><label for="limits">所有场景共用，复制时附在末尾</label><textarea id="limits" rows="3" placeholder="例如，最多三轮，仅用现有结果，不启动 GPU 任务。"></textarea></details>
 <div class="row" id="formEnd"><span class="note" id="status" role="status">输入仅保留在当前页面。</span><button class="primary" id="copy">复制提示词</button></div></article></div></section>
 <section id="deep" class="dark"><div class="wrap"><small>02 &nbsp; / &nbsp; CROUZEIX</small>
-<h2>先独立探索，再交叉验证。</h2><p class="intro">一条路线卡住时，怎样判断该继续推、换个思路，还是回头检查问题本身？下面把原始证明搜索 Prompt 的 16 条指令，整理成六个跨学科研究动作。</p>
+<h2>先独立探索，再交叉验证。</h2><p class="intro">一条路线卡住时，怎样判断该继续推、换个思路，还是回头检查问题本身？下面把原始证明搜索 Prompt 的 16 条指令，整理成六个研究动作。</p>
 <div id="principles"></div>
 <div class="row"><a href="#daily" id="full" class="primary">使用完整探索提示词 ↑</a><a href="https://github.com/pingfanfan/crouzeix-conjecture-prompt-bilingual/blob/main/translation/crouzeix_conjecture_prompt_bilingual.md">阅读双语原文 ↗</a></div>
 </div></section>
 <section class="wrap" id="tips"><small>03 &nbsp; / &nbsp; FIELD NOTES</small><h2>卡住时，换一种问法。</h2>
-<div class="sample"><h3>例子 · 图书馆的读者变少了吗？</h3>
-<p>门禁计数下降了 40%，恰好遇到入口施工和传感器更换。把同一份记录按日、周、月画三次，仍然只有一个数据来源。</p>
-<p><b>试着这样追问</b>　分别检查真实客流下降、读者改道和设备漏计。哪些观测能区分这三种解释？请先做最有区分力的一项检查。</p>
-<p class="note">如果所有入口的人工计数稳定，只有新设备记录偏低，就先查漏计。抽样时段的差异仍不足以推断整周客流。</p></div>
+<div class="sample"><h3>审核后，下一轮怎么走？</h3>
+<p class="note">主 Agent 分配探索与复核任务，检查各方交付的证据。选择本轮结果，查看下一步。</p>
+<div id="verdicts" role="group" aria-label="审核结果"></div><p id="next" aria-live="polite"></p>
+<button id="restart">把这条处理规则加入「审核重启」模板 ↑</button></div>
+<div class="sample"><h3>渲染示例 · 快了 2.5 倍，就能写进论文吗？</h3>
+<p>假设基线用时 10 ms，误差 0.005。方案 A 只用 4 ms，误差却是 0.015，超过 0.01 的上限。审查者保留这组失败样例，主 Agent 立即检查另一条路线。</p>
+<p>方案 B 用时 6 ms，误差 0.008。满足上限，但误差仍高于基线。只能说本次内核计时减少 40%。下一轮要匹配误差、重复测量，并单独检查端到端延时。</p></div>
 <div id="faq"></div></section>
-</main><footer class="wrap"><a href="https://github.com/huangguan0618/research-workflow">Research Workflow D2 ↗</a><a href="#top">回到顶部 ↑</a></footer>
+</main><footer class="wrap"><a href="https://github.com/huangguan0618/research-workflow">Research Workflow D2.1 ↗</a><a href="#top">回到顶部 ↑</a></footer>
 <noscript>请启用 JavaScript 使用提示词编辑器。也可以直接在 Codex 中输入 $research-workflow 并描述任务。</noscript>
 <script>
 const $=id=>document.getElementById(id);
 const methods=[
 ['定义完成条件','01–03 · 16','先写出要回答的问题、允许使用的资料、最终交付物和容易误判为成功的结果。原题要求封闭证明搜索，通用研究可按需联网，也应接受假设被否定。','明确完成标准与不算完成的情形。列出关键假设和能推翻它们的证据。局部改善、漂亮的归约和符合预期的样例都不能单独证明整体目标。'],
-['让不同路线各自发展','04–06','给每条路线相同的原始问题和必要约束，早期先不透露偏好的答案。让各方交付具体的预测、材料或推导，再比较它们所依赖的假设。','允许使用多 Agent。按问题动态分配实质不同的路线，早期独立探索，暂不透露偏好。若无法并行，就顺序检验不同解释，说明独立性的局限。'],
+['让不同路线各自发展','04–06','给每条路线相同的原始问题和必要约束，早期先不透露偏好的答案。让各方交付具体的预测、材料或推导，再比较它们所依赖的假设。','请主 Agent 在允许的范围内主动调度多 Agent，保留独立审查能力。按问题动态分配实质不同的路线，早期独立探索，暂不透露偏好。若无法并行，就顺序检验不同解释，说明独立性的局限。'],
 ['登记方法，识别重复','07–09','按底层机制归类。若某个方案只把原难点改了名字，就标记为受阻。记录每条路线的机制、可区分的预测、已有证据、核心缺口和重启条件。','按核心机制登记各条路线，合并重复思路。说明真正降低了哪些困难。对仍依赖原难题的路线标记受阻，只有获得新证据、新机制或具体修正时再启动。'],
 ['保留分歧，延迟融合','10','过早统一解释可能抹掉最有价值的分歧。先找出不同解释对同一个现象的不同预测，再选能区分它们的观测。','保留尚未排除的冲突解释。各路线产出独立结果后再综合，检查定义、样本和假设是否兼容，优先执行能区分解释的检查。'],
 ['主动找反例，要求实证','11–12','审查者要指出哪条主张、哪个步骤、哪份材料出了问题，以及它会改变什么结论。相同数据上的一致意见可能共享同一个错误。','主动攻击最关键的主张，查找反例、循环依赖、隐藏前提和共用证据。提交可核查的推导、出处、数据或失败案例。区分自查与独立复核。'],
-['失败后再组织下一轮','13–15','原题对完整证明有很强的要求。迁移到通用研究时，保留高标准，也尊重资源上限。阶段结束时，把已经证实的结果和仍未完成的目标分开。','首轮失败后，定位缺口并改换路线。只要授权与预算允许且还有有效路径，就继续推进。交付经过核查的成果，未完成时说明最强证据、确切缺口、停止原因和下一项关键检验。']
+['失败后再组织下一轮','13–15','原题对完整证明有很强的要求。迁移到通用研究时，保留高标准，也尊重资源上限。阶段结束时，把已经证实的结果和仍未完成的目标分开。','每轮给出证据、最强异议与判定。审核失败时保留失败样例，修正后回归测试并重新送审。若路线受阻则改换机制，不等我说继续。只要授权与预算允许且还有有效路径，就继续推进。交付经过核查的成果，未完成时说明最强证据、确切缺口、停止原因和下一项关键检验。']
 ];
 const modes=[
 ['开始研究','从想法到第一个可检验的问题','适合刚开题。附上已有材料，告诉 Codex 最终想交付什么。','先界定研究问题、适用范围和成功标准。梳理已有证据、主要争议与值得探索的路线，指出其中最关键的未知量。\n\n先完成一项当前能够执行、最有可能改变判断的检查，再给我初步发现、证据出处和下一步。'],
@@ -95,11 +103,14 @@ const modes=[
 ['文献综述','沿着引文找到原始证据','补充时间范围、语种、检索来源或指定阅读清单。','围绕问题检索并核对原始研究，说明检索范围与筛选依据。区分全文和仅见摘要，追溯重复引用与共享数据。\n\n按主张对照支持与反对证据，解释分歧可能来自哪些研究设计差异。提供可核查的出处、局限和有研究价值的空白。'],
 ['实验迭代','先定约束，再比较结果','写明预算、可修改范围和评价指标。未给预算时先做小规模检查。','先确定基线、硬性约束、停止条件和评价标准。每轮记录改动、预期结果、实际表现、成本与失败原因。保持输入与比较条件公平。\n\n只在授权和预算内执行。保护原始数据与独立测试集。区分探索结果和独立确认，列出未运行的检查及其影响。'],
 ['独立推导','从第一性原理重新出发','适合检查思维锚定。最好在未看过已有答案的新会话使用。','第一阶段只使用我明确提供的问题和必要条件，暂不查阅外部资料、既有实现或项目结论。说明假设、推理链条和可检验预测，尝试构造反例。\n\n先保存独立答案，待我允许后再与已有工作对照。若已接触原答案，请说明盲审限制。'],
-['写作核查','把论文里的每个主张落到证据上','附上摘要或正文，以及图表、引文和研究记录。','逐句核对研究主张与原始证据。检查数字、样本范围、图表、引用与因果措辞，标记无来源或超出验证范围的句子。\n\n输出原句、对应证据、问题及建议改写。保留有意义的负面发现，不补造结果或文献。']
+['写作核查','把论文里的每个主张落到证据上','附上摘要或正文，以及图表、引文和研究记录。','逐句核对研究主张与原始证据。检查数字、样本范围、图表、引用与因果措辞，标记无来源或超出验证范围的句子。\n\n输出原句、对应证据、问题及建议改写。保留有意义的负面发现，不补造结果或文献。'],
+['渲染验证','CG · 分开验证正确性与性能','附上参考解、测试场景和允许的误差。','先确认坐标、单位、采样和线性辐射量的定义。独立构造可解析特例或高精度参考，覆盖边界几何和暗部。对照误差图、收敛趋势与最差样例。\n\n在匹配质量下测量速度，注明设备、预热、同步和重复次数，分开报告内核与端到端成本。审核不通过时，优先修复最小失败样例并回归验证。'],
+['成像评估','CP · 检查成像链与泛化','提供 RAW 或成像流程、划分策略和指标口径。','检查曝光、黑白电平、响应、配准和裁剪，核对线性域与显示域。排查同一连拍或场景跨训练和测试集的问题。若主张跨设备泛化，核实是否留出了整款相机。\n\n按场景配对比较指标，检查固定区域的鬼影、细节损失与伪影。若发现泄漏，标明失效结论，在可用数据和预算内重建独立验证。'],
+['审核重启','让审查结果决定下一轮','贴上候选版本、原始记录和上次审核意见。','请主 Agent 检查当前成果，安排未参与生成的 Agent 寻找具体反例或复核关键证据。无法独立审查时标记自查。\n\n按主张判断通过、需修正、被否定、受阻或证据不足。在授权范围内直接执行最有信息价值的下一步，不等我说继续。修改后重跑失败与回归样例，再独立复审。达到目标或资源上限时交付证据与剩余缺口。']
 ];
 const faq=[
-['第一次用，怎么调用 Skill？','安装后在 Codex 新开对话，输入 $research-workflow 和任务。D2 是默认工作方式。这里的场景名只是提示词模板，页面本身不会运行研究。复制后记得把占位符换成你的问题。'],
-['什么时候需要多 Agent？','想保留不同研究视角时，加上“允许多 Agent，各自先独立形成证据，再比较关键分歧”。简单问题直接查证即可。能否并行取决于环境，同一模型的多份答案仍可能共享偏差。'],
+['第一次用，怎么调用 Skill？','安装后在 Codex 新开对话，输入 $research-workflow 和任务。配置全局 AGENTS.md 后，实质性科研任务默认使用 D2.1，可以省略名称。这里的场景名只是提示词模板，页面本身不会运行研究。复制后记得把占位符换成你的问题。'],
+['什么时候需要多 Agent？','复杂问题有可分离的路线、研究停滞或关键成果需要复核时，D2.1 会在允许时主动分工。普通修改和简单解释直接处理。可以说“只用单 Agent”或“只审查，不改动”。能否并行取决于环境，同一模型的多份答案仍可能共享偏差。'],
 ['如何设定范围和停止条件？','把要求追加到提示词末尾。例如“只读所附材料，不改文件”“只用本地资源，最多三轮”“不要联网，先独立推导”。只想要计划时，写明“仅交付研究设计，暂不执行实验”。'],
 ['不同学科，该追问什么？','历史研究追问史料是否独立。访谈研究寻找不符合主流解释的参与者经历。观察研究检查选择偏差和混杂因素。仿真研究分别核对程序实现与现实观测。数学研究则检查推导是否循环、是否覆盖边界情况。'],
 ['换了会话，如何让研究接得上？','收工前保存已核查结果、失败原因、决策和下一步。新会话选择“继续研究”，附上记录位置。若原始数据或评估方式变化，请检查受影响的图表和结论。'],
@@ -114,7 +125,28 @@ function disclosure(host,title,paragraphs,i){
 }
 methods.forEach(([title,num,note,cmd],i)=>disclosure('principles',title,['原文 '+num+'　'+note,'可以直接问　'+cmd],i));
 faq.forEach(([q,a])=>disclosure('faq',q,[a]));
+const verdicts=[
+ ['通过','核对结论范围和未关闭的异议。目标满足就交付，单场景结果不能直接推广到所有场景。'],
+ ['需修正','指派最小修正，保存失败样例。重测失败点与原先通过的场景，再让审查者复核新版本。'],
+ ['被否定','保留反例。若任务是判断命题真伪，反例可以完成任务。若目标是找到可行方案，转向不同机制。'],
+ ['受阻','写清缺失条件，冻结这条路线。先探索其他可行方法，获得新机制、证据或关键修正后再重启。'],
+ ['证据不足','找出能区分不同解释的最低成本检查。若预算耗尽，留下已确认结果、精确缺口和重启条件。']
+];
+let selected=1;
+function verdict(i){
+ selected=i;$('next').textContent=verdicts[i][1];
+ [...$('verdicts').children].forEach((b,j)=>b.setAttribute('aria-pressed',i===j))
+}
+verdicts.forEach(([name],i)=>{const b=document.createElement('button');b.textContent=name;b.onclick=()=>verdict(i);$('verdicts').append(b)});
+verdict(selected);
 let active=0;const drafts=[];
+$('restart').onclick=()=>{
+ active=modes.length-1;
+ const rule='本轮'+verdicts[selected].join('。');
+ const old=drafts[active]??modes[active][3];
+ drafts[active]=old.replace(/\n\n本轮(?:通过|需修正|被否定|受阻|证据不足)。[^\n]*$/,'')+'\n\n'+rule;
+ render();location.hash='daily';$('daily').scrollIntoView()
+};
 function render(){
  const m=modes[active];$('title').textContent=m[1];$('hint').textContent=m[2];
  $('output').value=drafts[active]??m[3];
@@ -123,7 +155,7 @@ function render(){
  [...$('choices').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===active))
 }
 modes.forEach(([name],i)=>{
- const b=document.createElement('button'),n=document.createElement('span');n.textContent='0'+(i+1);b.append(n,name);
+ const b=document.createElement('button'),n=document.createElement('span');n.textContent=String(i+1).padStart(2,'0');b.append(n,name);
  b.onclick=()=>{active=i;render()};$('choices').append(b);
 });
 $('output').oninput=()=>drafts[active]=$('output').value;
